@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUPUSPEC // Secret Mission (Mobile FIX)</title>
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  font-family: monospace;
+  color: #d8f3ff;
+  text-align: center;
+  height: 100vh;
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  padding: 12vh 6vw 0 6vw;
+}
+
+h2 { font-size: 20px; }
+p { font-size: 16px; }
+
+input, button {
+  width: 100%;
+  max-width: 320px;
+  background: black;
+  color: #d8f3ff;
+  border: 1px solid #4fa3c7;
+  padding: 14px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-family: monospace;
+}
+
+#result {
+  margin-top: 24px;
+  min-height: 140px;
+  white-space: pre-wrap;
+}
+
+/* ❄️ Snaigės */
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(0); }
+  to { transform: translateY(110vh); }
+}
+
+/* 🌌 Pašvaistė */
+.aurora {
+  position: absolute;
+  top: 0;
+  width: 120%;
+  left: -10%;
+  height: 45%;
+  background: linear-gradient(120deg,
+    rgba(0,255,180,0.28),
+    rgba(0,180,255,0.18),
+    rgba(0,80,120,0.08)
+  );
+  filter: blur(45px);
+  opacity: 0;
+  animation: auroraMove 22s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+@keyframes auroraMove {
+  from { transform: translateX(-20%) scaleY(1); }
+  to { transform: translateX(20%) scaleY(1.15); }
+}
+
+body.success .aurora { opacity: 1; }
+
+/* 🧊 Užšalę kraštai */
+.frost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 40px rgba(200,255,255,0.05),
+    inset 0 0 120px rgba(200,255,255,0.1),
+    inset 0 0 260px rgba(200,255,255,0.18);
+  opacity: 0;
+  transition: opacity 4s ease;
+  z-index: 6;
+}
+
+body.success .frost { opacity: 1; }
+
+/* ✨ Šalčio banga */
+.success-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(200,255,255,0.22), transparent 60%);
+  animation: glow 3.5s ease-out forwards;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes glow {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="aurora"></div>
+<div class="frost"></div>
+
+<div class="content">
+  <h2>TOP SECRET // EYES ONLY</h2>
+  <p>Įveskite prieigos kodą</p>
+  <input type="password" id="code" placeholder="Prieigos kodas">
+  <button id="btn">PATVIRTINTI</button>
+  <p id="result"></p>
+</div>
+
+<script>
+const secretCode = '647971';
+const btn = document.getElementById('btn');
+const input = document.getElementById('code');
+const result = document.getElementById('result');
+
+btn.addEventListener('click', unlock);
+input.addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+
+function unlock() {
+  document.body.classList.remove('success');
+  result.innerText = '';
+
+  if (input.value === secretCode) {
+    document.body.classList.add('success');
+    winterGlow();
+    typeText(result,
+"Pasiruošk paskutiniam iššūkiui prieš slaptąją misiją: Baltoji Zona. Atlikęs šią užduotį gausi tikslią nuorodą į šiaurės ekspedicijos vietą. Rask jaunesnįjį brolį ir mokykis iš jo išminties."
+    );
+  } else {
+    result.innerText = 'Neteisingas kodas';
+  }
+}
+
+function typeText(el, text) {
+  let i = 0;
+  const interval = setInterval(() => {
+    el.innerText += text[i];
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 35);
+}
+
+function winterGlow() {
+  const glow = document.createElement('div');
+  glow.className = 'success-glow';
+  document.body.appendChild(glow);
+  setTimeout(() => glow.remove(), 3500);
+}
+
+/* ❄️ Snaigės (mobile stabilu) */
+function spawnSnow() {
+  const s = document.createElement('div');
+  s.className = 'snowflake';
+  s.innerText = '❄';
+  s.style.left = Math.random() * window.innerWidth + 'px';
+  s.style.fontSize = 10 + Math.random() * 12 + 'px';
+  s.style.opacity = Math.random();
+  s.style.animationDuration = 6 + Math.random() * 6 + 's';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 12000);
+}
+
+setInterval(spawnSnow, 400);
+</script>
+
+</body>
+</html>
